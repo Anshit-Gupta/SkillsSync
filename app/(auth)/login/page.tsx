@@ -51,7 +51,7 @@ export default function LoginPage() {
 			const result = await signIn("credentials", {
 				email: parsed.data.email,
 				password: parsed.data.password,
-				callbackUrl: "/dashboard",
+				callbackUrl: "/",
 				redirect: false,
 			});
 
@@ -60,7 +60,7 @@ export default function LoginPage() {
 				return;
 			}
 
-			window.location.href = result?.url ?? "/dashboard";
+			window.location.href = result?.url ?? "/";
 		} catch {
 			setServerError("Something went wrong. Please try again.");
 		} finally {
@@ -72,7 +72,7 @@ export default function LoginPage() {
 		setServerError("");
 		setIsGoogleLoading(true);
 		try {
-			await signIn("google", { callbackUrl: "/dashboard" });
+			await signIn("google", { callbackUrl: "/" });
 		} catch {
 			setServerError("Google sign in failed. Please try again.");
 			setIsGoogleLoading(false);
